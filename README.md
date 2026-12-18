@@ -16,20 +16,19 @@
 
 ## 安装
 
-### 方式一：下载 Release 安装包（推荐）
+### 方式一：让 AI 帮你安装（推荐）
 
-1. 前往 [Releases](https://github.com/tluo-github/liaoyi/releases) 下载最新的 `liaoyi-v*.zip` 并解压到本地目录
-2. Chrome 地址栏打开 `chrome://extensions`
-3. 开启右上角「**开发者模式**」
-4. 点击「**加载已解压的扩展程序**」，选择解压后的文件夹
+将下面这句话直接发给你的 AI 助手（Antigravity / Claude Code / Cursor / Codex 等）：
 
-### 方式二：从源码加载
-
-```bash
-git clone https://github.com/tluo-github/liaoyi.git
+```text
+请帮我安装 Chrome 扩展「了义」：从 https://github.com/tluo-github/liaoyi/releases 下载最新的 liaoyi-*.zip 安装包，解压到我本机固定目录（例如 ~/Extensions/liaoyi），然后打开 Chrome 的 chrome://extensions 引导我启用开发者模式并加载该目录。
 ```
 
-在 `chrome://extensions` 开启开发者模式后，点击「**加载已解压的扩展程序**」并选择 `liaoyi` 目录即可。
+### 方式二：手动安装
+
+1. 前往 [Releases](https://github.com/tluo-github/liaoyi/releases) 下载最新的 `liaoyi-v*.zip` 并解压（或执行 `git clone https://github.com/tluo-github/liaoyi.git`）
+2. Chrome 地址栏打开 `chrome://extensions`，开启右上角「**开发者模式**」
+3. 点击「**加载已解压的扩展程序**」，选择解压后的文件夹即可
 
 ## 使用与配置
 
