@@ -321,13 +321,23 @@ async function callTranslate(text, apiConfig, onDelta, signal, hasTags = false) 
   const { provider, base, key, model, disableThinking, targetLang, systemPrompt } =
     apiConfig;
 
-  const tagNote = hasTags
-    ? "注意：原文中的 <t1>...</t1>、<t2>...</t2> 等标签代表加粗、链接或高亮样式，请在译文对应位置原样保留这些成对标签，不要更改编号或遗漏闭合标签。\n\n"
-    : "";
+  let tagNote = "";
+  if (hasTags) {
+    const isZh = /中文|chinese|zh/i.test(targetLang);
+    const example = isZh
+      ? "示例：I wrote <t1>this post</t1> and <t2>that guide</t2>. → 我写了<t1>这篇文章</t1>和<t2>那份指南</t2>。\n"
+      : "示例：<t1>source A</t1> ... <t2>source B</t2> → 译文中仍用 <t1>...</t1> 和 <t2>...</t2> 包裹对应译文。\n";
+    tagNote =
+      "【格式要求】原文包含 <t1>...</t1>、<t2>...</t2> 等成对样式标签（代表链接、加粗、斜体或行内代码）。" +
+      "必须在译文对应位置原样保留所有开闭标签，不可删除、改名或更改编号。\n" +
+      example +
+      "\n";
+  }
   const userText = `${tagNote}将以下文字翻译成 ${targetLang}，保持原有段落结构：\n\n${text}`;
   const body = {
     model,
     stream: true,
+    temperature: 0.2,
     messages: [
       { role: "system", content: systemPrompt },
       { role: "user", content: userText },
