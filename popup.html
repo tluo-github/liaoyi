@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>了义</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1>了义</h1>
+      <span class="tip">网页右键可直接翻译</span>
+    </div>
+    <div class="controls">
+      <select id="langSelect" title="目标语言">
+        <option value="简体中文" selected>简体中文</option>
+        <option value="繁體中文">繁體中文</option>
+        <option value="English">English</option>
+        <option value="日本語">日本語</option>
+        <option value="한국어">한국어</option>
+        <option value="Español">Español</option>
+        <option value="Français">Français</option>
+        <option value="Deutsch">Deutsch</option>
+        <option value="Русский">Русский</option>
+        <option value="Italiano">Italiano</option>
+        <option value="Português">Português</option>
+        <option value="__custom__">自定义…</option>
+      </select>
+      <input id="langCustom" type="text" placeholder="目标语言" style="display:none">
+    </div>
+  </header>
+
+  <div class="btn-row">
+    <button id="translateBtn" type="button" class="primary">翻译当前页</button>
+    <button id="stopBtn" type="button" class="danger" style="display:none">停止</button>
+    <button id="clearBtn" type="button">清除译文</button>
+  </div>
+
+  <div id="status" class="status">就绪</div>
+
+  <details id="promptSection">
+    <summary>翻译提示词（Prompt）</summary>
+    <div class="settings-body">
+      <textarea id="customPrompt" rows="6" spellcheck="false"></textarea>
+      <div class="prompt-footer">
+        <span class="hint">支持 <code>{{targetLang}}</code> 占位符；默认保留计算机术语与开发语言不翻译。</span>
+        <button id="resetPrompt" type="button" class="mini">恢复默认</button>
+      </div>
+    </div>
+  </details>
+
+  <details id="settings">
+    <summary>API 设置</summary>
+    <div class="settings-body">
+      <label>服务商
+        <select id="providerSelect">
+          <option value="local">本地 LM Studio</option>
+          <option value="deepseek">DeepSeek 官方</option>
+          <option value="custom">自定义（OpenAI 兼容）</option>
+        </select>
+      </label>
+      <label>接口地址
+        <input id="apiBase" type="text" placeholder="http://localhost:1234/v1">
+      </label>
+      <label>API Key
+        <input id="apiKey" type="password" placeholder="可选，本地模型通常不用填">
+      </label>
+      <label>模型
+        <select id="modelSelect"></select>
+      </label>
+      <label id="thinkingRow" class="check-row" style="display:none">
+        <input id="disableThinking" type="checkbox" checked>
+        关闭思考（DeepSeek，翻译更快更省）
+      </label>
+      <button id="refreshModels" type="button">刷新模型列表</button>
+      <p id="providerHint" class="hint"></p>
+    </div>
+  </details>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
